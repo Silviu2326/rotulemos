@@ -1,0 +1,17 @@
+{
+  "name": "rotulemos-ia-designer",
+  "version": "1.0.0",
+  "description": "Backend API para generación de diseños publicitarios con Ideogram AI",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ideogram",
+    "ai",
+    "design",
+    "vercel"
+  ],
+  "author": "Rotulemos",
+  "license": "MIT"
+}
