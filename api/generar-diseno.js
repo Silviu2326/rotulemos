@@ -154,6 +154,9 @@ export default async function handler(req, res) {
   }
   
   try {
+    // DEBUG: Log del body completo recibido
+    console.log('[DEBUG] Body recibido:', JSON.stringify(req.body, null, 2));
+    
     const {
       apiKey, // FIX: API Key enviada desde el frontend
       categoria,
@@ -164,10 +167,19 @@ export default async function handler(req, res) {
       estilo = 'moderno'
     } = req.body;
     
+    // DEBUG: Log específico del apiKey
+    console.log('[DEBUG] apiKey del body:', apiKey ? `Presente (${apiKey.substring(0, 10)}...)` : 'NO PRESENTE');
+    console.log('[DEBUG] process.env.IDEOGRAM_API_KEY:', process.env.IDEOGRAM_API_KEY ? `Presente (${process.env.IDEOGRAM_API_KEY.substring(0, 10)}...)` : 'NO PRESENTE');
+    
     // FIX: Usar API key del body o de variables de entorno (fallback)
     const IDEOGRAM_API_KEY = apiKey || process.env.IDEOGRAM_API_KEY;
     
+    // DEBUG: Log del token que se va a usar
+    console.log('[DEBUG] Token a usar:', IDEOGRAM_API_KEY ? `${IDEOGRAM_API_KEY.substring(0, 15)}...` : 'NINGUNO');
+    console.log('[DEBUG] Fuente del token:', apiKey ? 'BODY (frontend)' : process.env.IDEOGRAM_API_KEY ? 'ENV (server)' : 'NINGUNA');
+    
     if (!IDEOGRAM_API_KEY) {
+      console.error('[ERROR] No hay API key disponible');
       return res.status(500).json({
         success: false,
         error: 'No se ha configurado la API key de Ideogram'
@@ -198,6 +210,9 @@ export default async function handler(req, res) {
     console.log('[Ideogram] Generando diseño...');
     console.log('[Ideogram] Categoría:', categoria);
     console.log('[Ideogram] Prompt:', prompt.substring(0, 200) + '...');
+    
+    // DEBUG: Log antes de llamar a Ideogram
+    console.log('[DEBUG] Enviando petición a Ideogram con token:', IDEOGRAM_API_KEY.substring(0, 20) + '...');
     
     // FIX: Llamar a Ideogram API usando el token del body o env
     const ideogramResponse = await fetch('https://api.ideogram.ai/generate', {
